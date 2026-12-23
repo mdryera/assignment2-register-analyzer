@@ -1,0 +1,10 @@
+*.exe
+*.obj
+*.o
+*.lst
+*.pdb
+*.ilk
+*.log
+*.tmp
+*.bak
+.vscode/
