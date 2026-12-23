@@ -23,6 +23,9 @@ section .bss
     second          resq 1
     third           resq 1
     fifth           resq 1
+    zero_result      resq 1
+    borrow_result    resw 1
+    overflow_result  resb 1
 
 section .text
 global main
@@ -94,6 +97,18 @@ main:
 
     mov rax, [rbx + rcx*8 + 24]
     mov [fifth], rax
+
+    mov rax, 25
+    sub rax, 25
+    mov [zero_result], rax
+
+    mov ax, 3
+    sub ax, 5
+    mov [borrow_result], ax
+
+    mov al, 127
+    add al, 1
+    mov [overflow_result], al
 
     xor eax, eax
     pop rbx
