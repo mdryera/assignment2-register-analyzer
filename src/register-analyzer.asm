@@ -7,6 +7,7 @@ section .data
     value_c     dq 500
     byte_data   db 0x3A
     word_data   dw 0x1234
+    numbers dq 10, 20, 30, 40, 50
 
 section .bss
     initial_a   resq 1
@@ -15,6 +16,13 @@ section .bss
     after_al    resq 1
     after_ax    resq 1
     after_eax   resq 1
+    direct_first    resq 1
+    indirect_first  resq 1
+    indexed_third   resq 1
+    indexed_fourth  resq 1
+    second          resq 1
+    third           resq 1
+    fifth           resq 1
 
 section .text
 global main
@@ -55,7 +63,37 @@ main:
     mov ebx, eax
     mov ecx, eax
     mov edx, eax
-    mov [after_eax], rax        
+    mov [after_eax], rax
+    
+    mov rbx, [value_b]
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+
+    mov rax, [numbers]
+    mov [direct_first], rax
+
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [indirect_first], rax
+
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [indexed_third], rax
+
+    mov rcx, 3
+    mov rax, [rbx + rcx*8]
+    mov [indexed_fourth], rax
+
+    mov rax, [rbx + 8]
+    mov [second], rax
+
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [third], rax
+
+    mov rax, [rbx + rcx*8 + 24]
+    mov [fifth], rax
 
     xor eax, eax
     pop rbx
